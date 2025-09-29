@@ -1,0 +1,57 @@
+from graphviz import Digraph
+
+def create_marketplace_uml(output_file="marketplace_uml"):
+    # Create a new directed graph for UML
+    uml = Digraph("MarketplaceUML", format="png")
+    uml.attr(rankdir="BT")  # Draw inheritance top-down
+
+    # Base class: Listing
+    uml.node("Listing", """Listing
+--------------------
+- __name: str
+- __price: float
+--------------------
++ name: str
++ price: float
++ __str__(): str
+""", shape="record")
+
+    # HouseListing
+    uml.node("HouseListing", """HouseListing
+--------------------
+- __beds: int
+- __baths: int
+- __sqft: int
+--------------------
++ __str__(): str
+""", shape="record")
+
+    # FurnitureListing
+    uml.node("FurnitureListing", """FurnitureListing
+--------------------
+- __material: str
+- __cond: str
+--------------------
++ __str__(): str
+""", shape="record")
+
+    # PerishableListing
+    uml.node("PerishableListing", """PerishableListing
+--------------------
+- __exp_date: str
+- __weight: float
+--------------------
++ __str__(): str
+""", shape="record")
+
+    # Relationships (inheritance)
+    uml.edge("HouseListing", "Listing")
+    uml.edge("FurnitureListing", "Listing")
+    uml.edge("PerishableListing", "Listing")
+
+    # Save UML diagram
+    uml.render(output_file, cleanup=True)
+    print(f"✅ UML diagram saved as {output_file}.png")
+
+if __name__ == "__main__":
+    create_marketplace_uml()
