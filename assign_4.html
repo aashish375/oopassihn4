@@ -7,10 +7,10 @@ def create_marketplace_uml(output_file="marketplace_uml"):
 
     # Base class: Listing
     uml.node("Listing", """Listing
---------------------
+
 - __name: str
 - __price: float
---------------------
+
 + name: str
 + price: float
 + __str__(): str
@@ -18,29 +18,29 @@ def create_marketplace_uml(output_file="marketplace_uml"):
 
     # HouseListing
     uml.node("HouseListing", """HouseListing
---------------------
+
 - __beds: int
 - __baths: int
 - __sqft: int
---------------------
+
 + __str__(): str
 """, shape="record")
 
     # FurnitureListing
     uml.node("FurnitureListing", """FurnitureListing
---------------------
+
 - __material: str
 - __cond: str
---------------------
+
 + __str__(): str
 """, shape="record")
 
     # PerishableListing
     uml.node("PerishableListing", """PerishableListing
---------------------
+
 - __exp_date: str
 - __weight: float
---------------------
+
 + __str__(): str
 """, shape="record")
 
